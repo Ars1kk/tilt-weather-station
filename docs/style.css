@@ -1,0 +1,107 @@
+* { box-sizing: border-box }
+:root {
+  color-scheme: dark;
+  --ink: #f1f6fc;
+  --muted: #a1b4c7;
+  --edge: #2b3948;
+  --mint: #73e5ce;
+  --mono: 'SFMono-Regular', Consolas, monospace;
+}
+body {
+  background: #0b1119;
+  color: var(--ink);
+  font: 16px/1.45 system-ui, sans-serif;
+  width: min(1120px, 92%);
+  margin: 0 auto;
+}
+a, button { color: inherit }
+a { text-decoration: none }
+button {
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  padding: 7px 11px;
+  font: inherit;
+}
+button:hover, a:hover { color: var(--mint) }
+header, footer, .toolbar, .reading, .device, #alarm { display: flex; align-items: center }
+header, footer { gap: 20px; color: var(--muted); font-size: 14px; padding: 24px 0 }
+header .device { gap: 12px; color: var(--ink); font-size: 19px; font-weight: 600 }
+header svg { color: var(--mint) }
+header a, footer a:first-of-type { margin-left: auto }
+main {
+  background: #111b27;
+  border: 1px solid var(--edge);
+  border-radius: 18px;
+  overflow: hidden;
+}
+.stage { display: grid; grid-template-columns: 1.55fr 1fr }
+#view {
+  position: relative;
+  min-height: 365px;
+  color: var(--muted);
+  background: radial-gradient(ellipse at center, #213852 0%, #101e2c 70%, #0f1a26 100%);
+}
+canvas { position: absolute; width: 100%; height: 100%; cursor: grab; touch-action: none }
+canvas:active { cursor: grabbing }
+#view .tag, #hint, #reset { position: absolute; font-size: 13px }
+#view .tag { top: 24px; left: 28px; pointer-events: none }
+#hint { bottom: 20px; left: 28px; pointer-events: none }
+#reset { bottom: 13px; right: 18px }
+.tag { font: 12px var(--mono); letter-spacing: 1px; text-transform: uppercase; color: var(--muted) }
+.readout { border-left: 1px solid var(--edge); padding: clamp(24px, 3vw, 42px); display: flex; flex-direction: column }
+.reading { gap: 24px; margin: 14px 0 10px }
+#angle { font: 500 76px/1.17 var(--mono); letter-spacing: -5px }
+#alarm { color: var(--mint); font: 15px var(--mono); gap: 8px }
+#alarm.active { color: #ffa68e }
+#led { width: 11px; height: 11px; border-radius: 50%; border: 1px solid currentColor }
+#led.lit { background: #ff704e; box-shadow: 0 0 14px #ff664b }
+h1 { font-size: 23px; letter-spacing: -.6px; margin: 0 }
+p { color: #bdcddd; margin: 6px 0 24px; max-width: 38ch; min-height: 4.35em }
+dl { font-size: 14px; margin: auto 0 0; border-top: 1px solid var(--edge); padding-top: 10px }
+dl div { display: flex; justify-content: space-between; margin-top: 6px }
+dt, footer, nav { color: var(--muted) }
+dd { font-family: var(--mono) }
+.trace { background: #0f1923; padding: 22px 30px 16px; border-top: 1px solid var(--edge) }
+.toolbar { gap: 20px; font: 14px var(--mono) }
+#play { font: 600 14px system-ui; color: #0b2926; background: var(--mint); width: 108px; height: 38px }
+#play:hover { background: #9cf6df }
+.legend { margin-left: auto; color: var(--mint) }
+.plot { margin: 14px 0 4px 42px; height: 112px; position: relative; color: var(--muted) }
+.plot svg { display: block; height: 100%; width: 100%; overflow: visible }
+.plot rect { fill: #243443 }
+.plot path { stroke: #50657a; stroke-dasharray: 4 5 }
+.plot polyline { fill: none; stroke: var(--mint); stroke-width: 2.5; vector-effect: non-scaling-stroke }
+.plot line { stroke: #f6fbff; stroke-width: 1; vector-effect: non-scaling-stroke }
+.high, .low { position: absolute; left: -39px; font: 13px var(--mono) }
+.high { top: 15% }
+.low { top: 33% }
+#dot { position: absolute; transform: translate(-50%, -50%); width: 12px; height: 12px; border-radius: 50%; background: white; pointer-events: none }
+#seek { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize }
+.plot:focus-within { outline: 1px dashed var(--muted); outline-offset: 6px }
+nav { display: flex; justify-content: space-around; gap: 4px; font-size: 14px }
+nav button[aria-current] { color: var(--mint); background: #16312f }
+@media (max-width: 800px) {
+  .stage { grid-template-columns: 1fr }
+  #view { min-height: 0; height: clamp(220px, 62vw, 355px) }
+  .readout { border: none; border-top: 1px solid var(--edge); padding: 20px }
+  .reading { margin: 4px 0 }
+  #angle { font-size: 50px }
+  h1 { font-size: 20px }
+  p { margin: 5px 0 12px; min-height: 3em; max-width: none; font-size: 15px }
+  .trace { padding: 16px }
+  #view .tag { top: 14px; left: 16px; font-size: 11px }
+  #hint { bottom: 12px; left: 16px }
+  #reset { bottom: 5px; right: 5px }
+  header .device { font-size: 16px; gap: 8px }
+  header, footer { gap: 8px; font-size: 12px; flex-wrap: wrap; padding: 16px 0 }
+  .toolbar { gap: 12px; font-size: 12px }
+  #play { width: 92px }
+  .plot { height: 100px; margin-left: 36px }
+  nav button { padding: 7px 5px; font-size: 13px }
+}
+@media (max-width: 370px) {
+  .legend, footer span { display: none }
+  nav button { font-size: 12px }
+}

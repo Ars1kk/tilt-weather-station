@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weather station · Tilt test</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <span class="device">
+      <svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+        <path d="m16 2 13 7v14l-13 7-13-7V9zM3 9l13 7 13-7M16 16v14m-6-17 13-7"/>
+      </svg>
+      Weather station
+    </span>
+    <a href="https://github.com/Ars1kk/tilt-weather-station">Source code ↗</a>
+  </header>
+  <main>
+    <section class="stage">
+      <div id="view">
+        <canvas id="board" aria-label="3D accelerometer following the tilt angle"></canvas>
+        <span class="tag">ADXL345 &nbsp; / &nbsp; 20 Hz</span>
+        <button id="reset" type="button">Reset view</button>
+        <small id="hint">Drag to rotate</small>
+      </div>
+      <div class="readout">
+        <div class="tag">Tilt test &nbsp; / &nbsp; Synthetic data</div>
+        <div class="reading">
+          <output id="angle" aria-label="Tilt angle">–</output>
+          <span id="alarm"><span id="led"></span><span id="state">D7</span></span>
+        </div>
+        <h1 id="event">Loading trace…</h1>
+        <p id="note"></p>
+        <dl>
+          <div><dt>Trigger</dt><dd>≥ 70° for 400 ms</dd></div>
+          <div><dt>Clear</dt><dd>&lt; 55° for 200 ms</dd></div>
+        </dl>
+      </div>
+    </section>
+    <section class="trace" aria-label="Tilt angle over time">
+      <div class="toolbar">
+        <button type="button" id="play" disabled>Play test</button>
+        <output id="clock">0.00 s</output>
+        <span class="legend">Tilt angle</span>
+      </div>
+      <div class="plot">
+        <svg viewBox="0 0 960 110" preserveAspectRatio="none" aria-hidden="true">
+          <rect y="25" width="960" height="15" />
+          <path d="M0 25H960 M0 40H960" />
+          <polyline id="line" />
+          <line id="cursor" y1="0" y2="102" />
+        </svg>
+        <span class="high">70°</span><span class="low">55°</span>
+        <input id="seek" type="range" min="0" max="12000" step="50" value="0" aria-label="Playback position">
+        <span id="dot"></span>
+      </div>
+      <nav aria-label="Jump to a moment">
+        <button data-ms="1250">Bump</button>
+        <button data-ms="5100">Tip over</button>
+        <button data-ms="7650">Hold</button>
+        <button data-ms="10100">Recover</button>
+      </nav>
+    </section>
+  </main>
+  <footer>
+    <span>Arslan Khasanov</span>
+    <a href="https://github.com/Ars1kk/tilt-weather-station/blob/main/station/tilt.h">Alarm logic ↗</a>
+    <a href="replay.csv" download>Download trace ↓</a>
+  </footer>
+  <script type="module" src="player.js"></script>
+</body>
+</html>
